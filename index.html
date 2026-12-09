@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>Tebak Kata ala Hylmi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="page-header">
+      <p class="eyebrow">PERMAINAN TEBAK KATA</p>
+      <h1>Tebak Kata <span>ala Hylmi</span></h1>
+      <p class="subtitle">Bergantian menebak kata lima huruf. Siapa cepat, dia menang!</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Skor pemain">
+      <article class="player-card player-one" id="player-one-card">
+        <div>
+          <p class="player-name">PLAYER 1</p>
+          <p class="player-hint">Pemain pertama</p>
+        </div>
+        <p class="score" id="player-one-score" aria-label="Skor Player 1">0</p>
+      </article>
+      <article class="player-card player-two" id="player-two-card">
+        <div>
+          <p class="player-name">PLAYER 2</p>
+          <p class="player-hint">Pemain kedua</p>
+        </div>
+        <p class="score" id="player-two-score" aria-label="Skor Player 2">0</p>
+      </article>
+    </section>
+
+    <section class="game-panel" aria-label="Papan permainan">
+      <div class="status-bar" id="game-status" role="status" aria-live="polite">
+        Player 1 mulai — tebak kata yang terdiri dari 5 huruf.
+      </div>
+
+      <div class="boards">
+        <section class="board-section" aria-labelledby="player-one-title">
+          <h2 id="player-one-title">PLAYER 1</h2>
+          <div class="guess-grid" id="player-one-board" aria-label="Tebakan Player 1"></div>
+        </section>
+        <section class="board-section" aria-labelledby="player-two-title">
+          <h2 id="player-two-title">PLAYER 2</h2>
+          <div class="guess-grid" id="player-two-board" aria-label="Tebakan Player 2"></div>
+        </section>
+      </div>
+
+      <div class="current-guess" id="current-guess" aria-label="Tebakan saat ini"></div>
+      <p class="keyboard-hint">Ketik huruf di keyboard atau gunakan tombol di bawah.</p>
+      <div class="keyboard" id="keyboard" aria-label="Keyboard huruf"></div>
+      <button class="new-game-button" id="new-game-button" type="button">Ulang Game Ges</button>
+    </section>
+
+    <footer class="legend" aria-label="Petunjuk warna">
+      <span><i class="legend-tile correct"></i> Huruf tepat</span>
+      <span><i class="legend-tile present"></i> Huruf ada</span>
+      <span><i class="legend-tile absent"></i> Huruf tidak ada</span>
+    </footer>
+  </main>
+</body>
+</html>
